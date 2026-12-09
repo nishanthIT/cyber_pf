@@ -1,6 +1,6 @@
-baseURL = 'https://www.abu.rocks/'
+baseURL = 'https://www.nish.rocks/'
 languageCode = 'en-us'
-title = 'Abu'
+title = 'Nish'
 
 canonifyURLs = false
 enableRobotsTXT = true

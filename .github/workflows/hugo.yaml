@@ -1,46 +1,90 @@
-name: Deploy Hugo
+name: Deploy portfolio
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: portfolio-production
   cancel-in-progress: false
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-      with:
-        submodules: recursive
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
-    - name: Setup Pages
-      id: pages
-      uses: actions/configure-pages@v4
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.26.8"
 
-    - name: Setup Hugo
-      run: |
-        wget -O hugo.deb https://github.com/gohugoio/hugo/releases/download/v0.142.0/hugo_extended_0.142.0_linux-amd64.deb
-        sudo dpkg -i hugo.deb
+      - name: Install Hugo and deployment tools
+        env:
+          HUGO_VERSION: "0.165.0"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rsync
+          curl --fail --location --retry 3 \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb" \
+            --output "$RUNNER_TEMP/hugo.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
 
-    - name: Build site
-      run: hugo --gc --minify
+      - name: Build website
+        run: |
+          hugo --minify --destination "$RUNNER_TEMP/site"
+          test -s "$RUNNER_TEMP/site/index.html"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/site/deploy-version.txt"
 
-    - name: Upload artifact
-      uses: actions/upload-pages-artifact@v3
-      with:
-        path: ./public
+      - name: Upload and activate release
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_HOST:?Missing DEPLOY_HOST}"
+          : "${DEPLOY_PORT:?Missing DEPLOY_PORT}"
+          : "${DEPLOY_USER:?Missing DEPLOY_USER}"
+          : "${DEPLOY_SSH_KEY:?Missing DEPLOY_SSH_KEY}"
+          : "${DEPLOY_KNOWN_HOSTS:?Missing DEPLOY_KNOWN_HOSTS}"
+          [[ "$DEPLOY_PORT" =~ ^[0-9]+$ ]]
 
-    - name: Deploy to GitHub Pages
-      uses: actions/deploy-pages@v4
+          umask 077
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/id_ed25519"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+
+          release="/var/www/nish/releases/${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          next_link="/var/www/nish/next-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          target="${DEPLOY_USER}@${DEPLOY_HOST}"
+          ssh_args=(-p "$DEPLOY_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
+
+          ssh "${ssh_args[@]}" "$target" "mkdir -p '$release'"
+
+          rsync --archive --compress --checksum --chmod=D755,F644 \
+            -e "ssh -p $DEPLOY_PORT -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15" \
+            "$RUNNER_TEMP/site/" "$target:$release/"
+
+          ssh "${ssh_args[@]}" "$target" \
+            "test -s '$release/index.html' && ln -s '$release' '$next_link' && mv -Tf '$next_link' /var/www/nish/current"
+
+      - name: Verify deployed version
+        run: |
+          actual=$(curl --fail --silent --show-error \
+            --connect-timeout 15 --max-time 60 --retry 3 \
+            "https://www.nish.rocks/deploy-version.txt?commit=$GITHUB_SHA")
+          test "$actual" = "$GITHUB_SHA"

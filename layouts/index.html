@@ -1,7 +1,7 @@
 {{ define "head" }}
-    <title>Abu's Cyber Chronicle</title>
+    <title>Nish's Cyber Chronicle</title>
     <meta name="robots" content="index, follow">
-    <meta name="description" content="Abu's Chronicle of Cyber Exploration - CTF Writeups, Security Research, and Projects" />
+    <meta name="description" content="Nish's Chronicle of Cyber Exploration - CTF Writeups, Security Research, and Projects" />
     <meta name="keywords" content="Cybersecurity, CTF, Penetration Testing, Security Research, Binary Exploitation" />
     <meta name="author" content="Abu Rahman" />
     
@@ -58,7 +58,13 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--bg-primary);
+            background-color: var(--bg-primary);
+            background-image:
+                linear-gradient(180deg, rgba(4, 13, 25, 0.24), rgba(4, 13, 25, 0.52) 46%, rgba(4, 13, 25, 0.32)),
+                url('{{ "images/moonlit-lakeside-laptop.png" | relURL }}');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
             color: var(--text-primary);
             line-height: 1.5;
             font-weight: 300;
@@ -453,8 +459,8 @@
         </header>
 
         <div class="content-area">
-            <span class="version-badge">v2026</span>
-            <h5 class="hero-title">私は Abu</h5>
+            <!-- <span class="version-badge">v2026</span> -->
+            <h5 class="hero-title">私は N1sh</h5>
             <p class="hero-subtitle">
                 <strong>Cybersecurity Voyageur</strong><br>
                 Documenting the journey through competitive CTFs, security research, and innovative project development.
