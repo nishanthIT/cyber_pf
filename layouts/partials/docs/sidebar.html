@@ -1,0 +1,13 @@
+<nav id="sidebar" class="sidebar-wrapper" aria-label="Blog navigation">
+    <div class="sidebar-brand">
+        <a class="docs-brand" href="{{ "" | relURL }}" aria-label="Nish — home">{{ partial "brand-mark.html" . }}<span>nish<span class="brand-dot">.</span></span><span class="docs-brand-label">FIELD NOTES</span></a>
+    </div>
+    <div class="sidebar-content nish-sidebar-content">
+        <p class="sidebar-caption">Explore the blog</p>
+        {{ with site.GetPage "/docs" }}
+        <a class="nish-overview sidebar-root-link" href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ partial "ui-icon.html" "terminal" }}<span>All notes</span></a>
+        <ul class="nish-tree">{{ range .Pages.ByWeight }}{{ partial "docs/sidebar-node.html" (dict "page" . "current" $) }}{{ end }}</ul>
+        {{ end }}
+    </div>
+    <div class="sidebar-footer nish-sidebar-footer"><a href="{{ "" | relURL }}">← Back to portfolio</a><span>Curiosity, documented.</span></div>
+</nav>

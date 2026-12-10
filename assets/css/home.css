@@ -1,0 +1,49 @@
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { min-height: 100%; background: #07111e; }
+body { margin: 0; color: #f3f7fc; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; background: #07111e url('/images/moonlit-lakeside-laptop.png') center / cover fixed no-repeat; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: linear-gradient(180deg, #04101b85, #04101b9c 50%, #04101bc7), radial-gradient(ellipse at center, #04101b70, transparent 75%); }
+.home-shell { position: relative; max-width: 1120px; min-height: 100svh; margin: auto; padding: 0 40px; display: flex; flex-direction: column; }
+.home-header { min-height: 96px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #b8d9ff26; gap: 20px; }
+.home-brand { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; color: #f3f7fc; font-size: 23px; letter-spacing: -.8px; font-weight: 650; }
+.home-brand .nish-mark { width: 37px; height: 37px; }
+.brand-dot { color: #8cc9f2; }
+.header-note { color: #cedceb; font-size: 12px; letter-spacing: .08em; }
+.header-note span { color: #91abc3; margin: 0 9px; }
+.home-main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 70px 0 110px; }
+.home-intro { text-align: center; text-shadow: 0 2px 24px #020b16; }
+.home-eyebrow { display: inline-flex; gap: 10px; align-items: center; margin: 0 0 25px; font-size: 11px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: #c8e3f9; }
+.home-eyebrow > span { width: 6px; height: 6px; border-radius: 50%; background: #a8d8f5; box-shadow: 0 0 12px #8ac8f17a; }
+.home-title { font-size: clamp(42px, 6vw, 66px); font-weight: 550; letter-spacing: -.055em; line-height: 1.15; margin: 0 0 25px; }
+.home-title [lang] { font-weight: 350; }
+.home-description { color: #e1ebf6; font-size: 17px; font-weight: 400; line-height: 1.85; max-width: 580px; margin: 0 auto; }
+.home-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 100%; max-width: 710px; margin-top: 43px; }
+.home-card { display: flex; flex-direction: column; text-decoration: none; padding: 23px; border: 1px solid #adcdec38; border-radius: 12px; color: #f1f6fc; background: #0b182bd9; backdrop-filter: blur(14px); box-shadow: 0 12px 30px #020a1429; transition: border-color .2s, background .2s, transform .2s; }
+.home-card-top { display: flex; justify-content: space-between; align-items: center; color: #9fbed6; margin-bottom: 27px; }
+.home-card-top > span { font: 11px ui-monospace, monospace; color: #91a9c0; }
+.home-card-title { display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 9px; }
+.home-card-title svg { width: 16px; color: #b2cee6; transition: transform .2s; }
+.home-card-description { color: #c1cfe0; font-size: 12px; line-height: 1.65; }
+.home-card:hover { transform: translateY(-4px); background: #10233aeb; border-color: #8dc4ef99; }
+.home-card:hover .home-card-title svg { transform: translate(2px, -2px); }
+.home-shell a:focus-visible { outline: 2px solid #a9d8fb; outline-offset: 5px; }
+@media (max-width: 600px) {
+ body { background-attachment: scroll; }
+ .home-shell { padding: 0 23px; }
+ .home-header { min-height: 79px; }
+ .header-note { font-size: 10px; letter-spacing: .02em; }
+ .header-note span { margin: 0 4px; }
+ .home-main { padding: 54px 0 42px; }
+ .home-eyebrow { font-size: 10px; letter-spacing: .12em; margin-bottom: 20px; }
+ .home-title { margin-bottom: 20px; }
+ .home-description { font-size: 15px; max-width: 340px; line-height: 1.75; }
+ .desktop-break { display: none; }
+ .home-links { grid-template-columns: 1fr; max-width: 360px; gap: 11px; margin-top: 29px; }
+ .home-card { padding: 17px 19px; display: grid; grid-template-columns: 30px 1fr; column-gap: 14px; }
+ .home-card-top { grid-row: 1 / 3; margin: 0; }
+ .home-card-top > span { display: none; }
+ .home-card-title { margin-bottom: 4px; font-size: 16px; }
+ .home-card-description { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .home-card, .home-card-title svg { transition: none; } }

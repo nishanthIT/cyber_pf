@@ -1,0 +1,13 @@
+{{ define "main" }}
+<p class="docs-section-intro">{{ if eq .RelPermalink ("docs/" | relURL) }}CTF writeups, security research, and notes from building things. Pick a collection to explore.{{ else }}{{ with .Description }}{{ . }}{{ else }}{{ if eq .Title "CTF" }}Challenges solved. Lessons learned. Explore the writeups by year.{{ else }}Explore the notes and writeups in this collection.{{ end }}{{ end }}{{ end }}</p>
+<div class="docs-collection-grid">
+    {{ range .Pages.ByWeight }}
+    <a class="docs-collection" href="{{ .RelPermalink }}">
+        <div class="collection-top"><span class="collection-icon">{{ if .IsSection }}{{ partial "ui-icon.html" "folder" }}{{ else }}{{ partial "ui-icon.html" "article" }}{{ end }}</span><span class="collection-type">{{ if .IsSection }}Collection{{ else }}Writeup{{ end }}{{ if .Draft }} · Draft{{ end }}</span>{{ partial "ui-icon.html" "arrow" }}</div>
+        <h2>{{ .Title }}</h2>
+        <p>{{ with .Description }}{{ . | plainify | truncate 125 }}{{ else }}{{ if .IsSection }}Explore {{ .Title }} notes and writeups.{{ else }}Read the notes and walkthrough.{{ end }}{{ end }}</p>
+        <div class="collection-bottom">{{ if .IsSection }}<span>{{ len .RegularPagesRecursive }} notes</span><span>Explore collection</span>{{ else }}<span>{{ .ReadingTime }} min read</span><span>Read writeup</span>{{ end }}</div>
+    </a>
+    {{ end }}
+</div>
+{{ end }}

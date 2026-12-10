@@ -1,0 +1,17 @@
+{{ $page := .page }}
+{{ $current := .current }}
+{{ $selected := eq $current.RelPermalink $page.RelPermalink }}
+{{ $expanded := or $selected ($page.IsAncestor $current) }}
+<li>
+    {{ if and $page.IsSection $page.Pages }}
+    <details class="nish-branch" {{ if $expanded }}open{{ end }}>
+        <summary title="Expand or collapse {{ $page.Title }}">
+            <a class="sidebar-root-link" href="{{ $page.RelPermalink }}" {{ if $selected }}aria-current="page"{{ end }}>{{ $page.Title }}</a>
+            <span class="tree-chevron" aria-hidden="true">{{ partial "ui-icon.html" "chevron" }}</span>
+        </summary>
+        <ul>{{ range $page.Pages.ByWeight }}{{ partial "docs/sidebar-node.html" (dict "page" . "current" $current) }}{{ end }}</ul>
+    </details>
+    {{ else }}
+    <a class="nish-leaf sidebar-nested-link" href="{{ $page.RelPermalink }}" {{ if $selected }}aria-current="page"{{ end }}>{{ $page.Title }}</a>
+    {{ end }}
+</li>
