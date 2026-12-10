@@ -1,7 +1,7 @@
 ---
 title: "Tata Consultancy Services (TCS)"
 role: "Cybersecurity | VAPT"
-period: "May 2026 – Present"
+period: "jun 2026 – Present"
 location: "Chennai"
 draft: false
 ---
