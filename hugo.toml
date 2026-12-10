@@ -35,3 +35,11 @@ darkMode = true
 
 [params.landing]
 enable = false
+
+[services.googleAnalytics]
+# Optional direct GA4 installation (G-...). Leave empty when using Tag Manager.
+id = ""
+
+[params.googleTagManager]
+# Analytics destinations and tags are configured and published in this container.
+id = "GTM-5Q37N4K4"

@@ -1,0 +1,15 @@
+{{- /* Production only. GTM takes precedence to avoid a second direct GA4 tag. */ -}}
+{{- if and hugo.IsProduction (not hugo.IsServer) -}}
+    {{- with .Site.Params.googleTagManager.id -}}
+        <script async src="https://www.googletagmanager.com/gtm.js?id={{ . }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
+    {{- else -}}
+        {{- if $.Site.Config.Services.GoogleAnalytics.ID -}}
+            {{- template "_internal/google_analytics.html" $ -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
